@@ -1,5 +1,5 @@
 {% set name = "fundamentals" %}
-{% set version = "3.0.1" %}
+{% set version = "3.0.2" %}
 {% set python_min = "3.12" %}
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/f/fundamentals/fundamentals-{{ version }}.tar.gz
-  sha256: 87ef2a15453e011a7d5c09a9d75d41b0bd9e32b574d063f478edf722ef545153
+  sha256: 6af747afc5b4011cd0d576afc6fd2470a5af211c4452ba2025bc657a7485b7d2
 
 build:
   number: 0
