@@ -1,5 +1,5 @@
 {% set name = "fundamentals" %}
-{% set version = "3.0.2" %}
+{% set version = "3.1.0" %}
 {% set python_min = "3.12" %}
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/f/fundamentals/fundamentals-{{ version }}.tar.gz
-  sha256: 6af747afc5b4011cd0d576afc6fd2470a5af211c4452ba2025bc657a7485b7d2
+  sha256: 6f16912ee72cbf74bfd3325af6c662dc0adafe8e37adb2b7f982ca92b9471c06
 
 build:
   number: 0
@@ -42,6 +42,8 @@ requirements:
     - six
     - numpy
     - pandas
+    - click ==8.5.1
+    - rich-click ==1.9.9
 
 test:
   imports:
