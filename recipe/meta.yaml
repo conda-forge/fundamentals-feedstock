@@ -11,7 +11,7 @@ source:
   sha256: 1d7c0e6f53bff476b721a6d450347ee9a7ac9b52bcc2b660bf5d1f0b585e62bc
 
 build:
-  number: 0
+  number: 1
   noarch: python
   entry_points:
     - mysqlSucker=fundamentals.mysql.directory_script_runner:main
@@ -22,7 +22,7 @@ build:
 requirements:
   host:
     - pip
-    - python >=3.12
+    - python {{ python_min }}
     - wheel
     - setuptools >=70
     - setuptools-scm
@@ -30,7 +30,7 @@ requirements:
     - docopt
     - future
     - psutil
-    - python >=3.12
+    - python >={{ python_min }}
     - python-dateutil
     - pyyaml
     - requests
@@ -46,11 +46,15 @@ requirements:
     - rich-click ==1.9.9
 
 test:
+  requires:
+    - python {{ python_min }}
+    - pip
   imports:
     - fundamentals
   commands:
     - python -c "import importlib.metadata as m, sys; sys.exit(0 if m.version('fundamentals') == '{{ version }}' else 1)"
     - mysqlSucker --help
+    - pip check
 
 about:
   home: https://github.com/thespacedoctor/fundamentals
